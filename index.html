@@ -4,33 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hbf.software</title>
-<meta name="claude:search" content="Company website for Hbf.software, a studio that builds integration hubs, data routing pipelines and operational backbone software. Styled like European rail wayfinding: a live departure board of data routes, a route map of systems converging on a central hub, a project timetable and a contact form, in black, signal red and transit blue with Inter and JetBrains Mono.">
+<meta name="claude:search" content="Company website for Hbf.software, a studio that builds software connecting a business's tools so information moves between them automatically. A dark hero with coloured rail lines meeting at a station, service cards with line icons, a subway-style map of information flowing in and out of a central hub, a simple project timetable and a contact form, in black, signal red and transit blue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE punctual, engineering-led: a departure board that states facts
-   IDEA Hauptbahnhof wayfinding: data routes arriving and leaving a central station on schedule
-   PICTURE a live departure board of integration routes on a Gleis Black surface; below, a rail-style route map converging on the hub
-   COLOUR Platform White ground, Gleis Black ink and terminal surfaces, Signal Red accent, Transit Blue for routing, Steel Slate labels
-   TYPE Inter (display and UI, -0.02em, tabular numerals) + JetBrains Mono (times, versions, status codes, .software)
-   LAYOUT title and lede across the top, board full width beneath; phone: title, board, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#111317);--ink:light-dark(#111317,#F8FAFC);--slate:light-dark(#475569,#94A3B8);--line:light-dark(#D5DBE3,#2B2F36);--soft:light-dark(#EEF2F6,#181B20);--panel:light-dark(#FFFFFF,#16191E);--red:#D92B2B;--blue:light-dark(#0055A5,#4D9BE6);--gleis:#111317}
+/* VOICE punctual and plain-spoken: say what it does in everyday words
+   IDEA Hauptbahnhof wayfinding: your tools are lines that meet at one central station
+   PICTURE hero: thick red, blue and white rail lines converging on an Hbf station sign; later a subway map of information in and out
+   COLOUR Gleis Black hero band, Platform White ground, Signal Red accent, Transit Blue for outbound, Steel Slate labels
+   TYPE Inter (display and UI, -0.02em) + JetBrains Mono (station labels, .software)
+   LAYOUT hero text left, lines right, on black; phone: title, lines, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#111317);--ink:light-dark(#111317,#F8FAFC);--slate:light-dark(#475569,#94A3B8);--line:light-dark(#D5DBE3,#2B2F36);--soft:light-dark(#EEF2F6,#1B1F25);--panel:light-dark(#FFFFFF,#16191E);--red:#D92B2B;--blue:light-dark(#0055A5,#4D9BE6);--gleis:#111317}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;font-feature-settings:"tnum";overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
 .mono{font-family:"JetBrains Mono","IBM Plex Mono",ui-monospace,monospace}
 h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,72px)}
+h1{font-size:clamp(40px,6vw,76px)}
 h2{font-size:clamp(30px,4vw,46px)}
-h3{font-size:20px;letter-spacing:-.01em}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.2}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--ink)}
+nav{--ink:#F8FAFC;--bg:#111317;--slate:#94A3B8;position:sticky;top:0;z-index:10;background:var(--gleis);color:var(--ink);border-bottom:1px solid #2B2F36}
 nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto;font-size:21px;font-weight:800;letter-spacing:-.02em}
 .logo svg{width:30px;height:30px;flex:none}
@@ -41,78 +41,63 @@ nav ul a{text-decoration:none;color:var(--ink);font-weight:500;padding:10px 0;di
 nav ul a:hover{color:var(--red)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;font:600 16px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
 .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{border-color:var(--red);color:var(--red)}
 .btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.hero{border-top:6px solid var(--ink)}
-.hero .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
-.hero .lede{font-size:19px;max-width:34em;color:var(--slate)}
-.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.board{margin-top:clamp(28px,4vw,48px);background:var(--gleis);color:#F8FAFC;border:1px solid var(--gleis)}
-.bhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:14px clamp(14px,2vw,24px);border-bottom:1px solid #2B2F36}
-.bhead b{font-size:18px;letter-spacing:-.01em}
-.bhead b span{color:#94A3B8;font-weight:500}
-.clock{font-family:"JetBrains Mono",monospace;font-size:clamp(22px,2.6vw,32px);font-weight:700}
-.clock i{font-style:normal;color:var(--red)}
-.btab{overflow-x:auto}
-.btab table{width:100%;border-collapse:collapse}
-.btab th{text-align:left;font-weight:500;font-size:13px;color:#94A3B8;padding:10px clamp(10px,1.5vw,20px);border-bottom:1px solid #2B2F36;white-space:nowrap}
-.btab td{padding:14px clamp(10px,1.5vw,20px);border-bottom:1px solid #22262c;vertical-align:middle}
-.btab tr:last-child td{border-bottom:0}
-.btab .tm{font-family:"JetBrains Mono",monospace;font-size:clamp(18px,2vw,24px);font-weight:700;white-space:nowrap;width:1%}
-.btab .rt{font-size:clamp(16px,1.6vw,19px);font-weight:600}
-.btab .rt span{color:#94A3B8;font-weight:400;margin:0 6px}
-.btab .via{color:#94A3B8;font-family:"JetBrains Mono",monospace;font-size:14px;white-space:nowrap}
-.btab .gl{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;text-align:center;width:1%}
-.btab .gl b{display:inline-block;min-width:2.2em;padding:2px 6px;background:#F8FAFC;color:var(--gleis)}
-.btab .st{text-align:right;white-space:nowrap;width:1%;font-family:"JetBrains Mono",monospace;font-size:14px}
-.st span{display:inline-block;padding:4px 10px;border:1px solid #475569}
-.st .on{border-color:#4D9BE6;color:#8CC0F0}
-.st .bd{background:var(--red);border-color:var(--red);color:#fff}
-.st .dp{color:#64748B;border-color:#2B2F36}
-.bfoot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px clamp(14px,2vw,24px);border-top:1px solid #2B2F36;font-size:13px;color:#94A3B8}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:clamp(28px,4vw,48px)}
-.facts div{padding:16px 16px 0 0}
-.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
-.facts b{display:block;font-size:20px;letter-spacing:-.01em}
-.facts span{color:var(--slate);font-size:15px}
+.hero{background:var(--gleis);color:#F8FAFC;border-bottom:1px solid #2B2F36}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1 .dot{color:var(--red)}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:32em;color:#CBD5E1;margin-top:24px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .btn{background:var(--red);border-color:var(--red);color:#fff}
+.hero .btn:hover{background:#b91f1f;border-color:#b91f1f}
+.hero .btn.ghost{background:transparent;border-color:#F8FAFC;color:#F8FAFC}
+.hero .btn.ghost:hover{background:#F8FAFC;color:var(--gleis)}
+.hero .art{position:relative;aspect-ratio:600/440;width:100%}
+.hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.points{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;border-top:1px solid #2B2F36;margin-top:clamp(8px,2vw,24px)}
+.points div{padding:18px 16px 0 0;display:flex;gap:10px;align-items:baseline;font-weight:500}
+.points i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);transform:translateY(-1px)}
+.points div:nth-child(2) i{background:#4D9BE6}
+.points div:nth-child(3) i{background:#F8FAFC}
+.points div:nth-child(4) i{background:#94A3B8}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(28px,4vw,48px);border-top:6px solid var(--ink);padding-top:20px}
 .sec-head .no{display:block;font-family:"JetBrains Mono",monospace;color:var(--red);font-size:15px;font-weight:700;margin-bottom:10px}
 .sec-head p{color:var(--slate);font-size:17px;max-width:34em}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line)}
 .svc article{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel)}
-.svc .code{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--slate);display:flex;justify-content:space-between;margin-bottom:18px}
-.svc .code b{color:var(--red);font-weight:700}
-.svc h3{margin-bottom:10px}
+.svc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px}
+.svc h3{padding-top:6px}
+.ico{flex:none;width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--line);background:var(--soft)}
+.ico svg{width:28px;height:28px;fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ico svg .r{stroke:var(--red)}
 .svc p{color:var(--slate)}
-.svc ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.svc li{font:13px "JetBrains Mono",monospace;padding:3px 8px;border:1px solid var(--line)}
 .map{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
-.fig{position:relative;min-height:380px;border:1px solid var(--ink);background:var(--panel)}
+.fig{position:relative;min-height:400px;border:1px solid var(--ink);background:var(--panel)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font-family:"JetBrains Mono",monospace;font-size:13px}
-.legend{display:grid;gap:0;border-top:1px solid var(--ink);align-content:start}
-.legend div{padding:16px 0;border-bottom:1px solid var(--line)}
-.legend b{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:4px}
-.legend i{display:inline-block;width:28px;height:4px;flex:none}
-.legend p{color:var(--slate)}
+.steps{border-top:1px solid var(--ink);align-content:start;display:grid}
+.steps>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps .pin{width:28px;height:28px;border-radius:50%;border:6px solid;background:var(--panel)}
+.steps b{display:block;font-size:18px;margin-bottom:4px}
+.steps p{color:var(--slate)}
 .dark{background:var(--gleis);color:#F8FAFC}
 .dark .sec-head{border-color:#F8FAFC}
 .dark .sec-head p{color:#94A3B8}
 .plan{width:100%;border-collapse:collapse}
-.plan th{text-align:left;font-weight:500;font-size:13px;color:#94A3B8;padding:0 16px 12px 0;border-bottom:1px solid #F8FAFC;white-space:nowrap}
-.plan td{padding:20px 16px 20px 0;border-bottom:1px solid #2B2F36;vertical-align:top}
-.plan .t{font-family:"JetBrains Mono",monospace;font-size:clamp(24px,3vw,40px);font-weight:700;line-height:1;white-space:nowrap;width:1%;padding-right:clamp(16px,3vw,48px)}
-.plan .n{font-size:20px;font-weight:700;white-space:nowrap}
-.plan .d{color:#CBD5E1;max-width:38em}
-.plan .s{white-space:nowrap;text-align:right;font-family:"JetBrains Mono",monospace;font-size:14px}
-.plan .s span{display:inline-block;padding:4px 10px;border:1px solid #475569}
-.plan tr:first-child .s span{background:var(--red);border-color:var(--red)}
+.plan th{text-align:left;font-weight:500;font-size:14px;color:#94A3B8;padding:0 16px 12px 0;border-bottom:1px solid #F8FAFC}
+.plan td{padding:22px 16px 22px 0;border-bottom:1px solid #2B2F36;vertical-align:top}
+.plan .t{width:30%;padding-right:clamp(16px,3vw,48px)}
+.plan .t b{display:block;font-size:clamp(20px,2.4vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.plan .t span{display:inline-block;margin-top:10px;width:12px;height:12px;border-radius:50%;background:#475569}
+.plan tr:first-child .t span{background:var(--red)}
+.plan .n{font-size:20px;font-weight:700;margin-bottom:6px}
+.plan .d{color:#CBD5E1;max-width:40em}
+.plan .g{margin-top:12px;display:inline-block;padding:4px 10px;border:1px solid #475569;font-size:14px}
+.plan tr:first-child .g{background:var(--red);border-color:var(--red)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
 .about .txt p{font-size:17px;max-width:34em}
 .about .txt p+p{margin-top:16px}
 .vals{border-top:1px solid var(--ink)}
-.vals div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.vals>div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
 .vals i{font:700 22px "JetBrains Mono",monospace;font-style:normal;color:var(--red);line-height:1.2}
 .vals b{display:block;font-size:18px;margin-bottom:4px}
 .vals p{color:var(--slate)}
@@ -141,12 +126,9 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer ul a{text-decoration:none;color:var(--slate)}
 footer ul a:hover{color:var(--red)}
 footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--slate);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.blink{animation:blink 1.4s steps(2,start) infinite}
-@keyframes blink{50%{opacity:.35}}
-@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}footer .brand{grid-column:1/-1}}
-@media(max-width:720px){.hero .top,.sec-head,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){padding-left:0;border-left:0}.btab .via,.btab th:nth-child(3),.plan .d,.plan th:nth-child(3){display:none}}
-@media(max-width:600px){nav ul{width:100%;gap:18px;overflow-x:auto;flex-wrap:nowrap}nav ul a{flex:none}.svc{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.btab .gl,.btab th:nth-child(4){display:none}.plan .s,.plan th:nth-child(4){display:none}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blink{animation:none}}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}footer .brand{grid-column:1/-1}}
+@media(max-width:720px){.hero .wrap,.sec-head,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{max-width:520px}.plan thead{display:none}.plan tr{display:grid;grid-template-columns:minmax(0,1fr)}.plan td{border-bottom:0;padding:0}.plan tr{padding:20px 0;border-bottom:1px solid #2B2F36}.plan .t{width:auto;padding:0 0 8px}.plan .t span{display:none}}
+@media(max-width:600px){nav ul{width:100%;gap:18px;overflow-x:auto;flex-wrap:nowrap}nav ul a{flex:none}.svc{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -158,8 +140,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
       <span>Hbf<span class="dot">.</span><span class="sfx">software</span></span>
     </a>
     <ul>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#routes">Architecture</a></li>
+      <li><a href="#services">What we do</a></li>
+      <li><a href="#routes">How it works</a></li>
       <li><a href="#process">Timetable</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -169,36 +151,45 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 
 <header class="band hero" id="top">
   <div class="wrap">
-    <div class="top">
-      <h1>Where critical systems converge.</h1>
-      <div>
-        <p class="lede">Hbf.software builds integration hubs, data routing pipelines and the operational backbone that connects your ERP, CRM, payments and warehouse, so every record arrives where it should, on schedule.</p>
-        <div class="acts">
-          <a class="btn" href="#contact">Plan an integration</a>
-          <a class="btn ghost" href="#routes">See the architecture</a>
-        </div>
+    <div>
+      <h1>Where critical systems converge<span class="dot">.</span></h1>
+      <p class="lede">We build software that connects your business tools, like sales, inventory, accounting and payments, so information moves between them on its own. Enter it once, and it shows up everywhere it's needed.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Talk to us</a>
+        <a class="btn ghost" href="#routes">See how it works</a>
       </div>
     </div>
 
-    <div class="board" aria-label="Example departure board of data routes through an integration hub">
-      <div class="bhead">
-        <b>Abfahrt <span>/ Departures, Hbf hub</span></b>
-        <span class="clock" id="clock">00<i class="blink">:</i>00<i class="blink">:</i>00</span>
-      </div>
-      <div class="btab">
-        <table>
-          <thead><tr><th>Time</th><th>Route</th><th>Via</th><th style="text-align:center">Gleis</th><th style="text-align:right">Status</th></tr></thead>
-          <tbody id="dep"></tbody>
-        </table>
-      </div>
-      <div class="bfoot"><span class="mono">hub v2.4.1 · 200 OK</span><span>Example routes, for illustration</span></div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet">
+        <g fill="none" stroke-width="14" stroke-linejoin="round" stroke-linecap="butt">
+          <path id="l1" d="M0 60H170L314 204H352" stroke="#D92B2B"/>
+          <path id="l2" d="M0 220H352" stroke="#4D9BE6"/>
+          <path id="l3" d="M0 380H170L314 236H352" stroke="#F8FAFC"/>
+          <path id="l4" d="M420 0V100L400 120V172" stroke="#94A3B8"/>
+          <path id="l5" d="M488 220H600" stroke="#D92B2B" stroke-width="22"/>
+        </g>
+        <g fill="#111317" stroke="#F8FAFC" stroke-width="4">
+          <circle cx="90" cy="60" r="10"/><circle cx="90" cy="220" r="10"/><circle cx="90" cy="380" r="10"/>
+          <circle cx="240" cy="130" r="10"/><circle cx="240" cy="220" r="10"/><circle cx="240" cy="310" r="10"/>
+          <circle cx="420" cy="50" r="10"/><circle cx="550" cy="220" r="12"/>
+        </g>
+        <rect x="352" y="172" width="136" height="96" fill="#F8FAFC"/>
+        <rect x="352" y="172" width="136" height="10" fill="#D92B2B"/>
+        <text x="420" y="240" text-anchor="middle" font-family="Inter,Helvetica,sans-serif" font-weight="800" font-size="44" letter-spacing="-1" fill="#111317">Hbf<tspan fill="#D92B2B">.</tspan></text>
+        <g id="trains" fill="#F8FAFC">
+          <circle r="7" fill="#111317" stroke="#F8FAFC" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+          <circle r="7" fill="#111317" stroke="#F8FAFC" stroke-width="3"><animateMotion dur="4s" begin="1.2s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+          <circle r="7" fill="#111317" stroke="#D92B2B" stroke-width="3"><animateMotion dur="5s" begin="2.4s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
+        </g>
+      </svg>
     </div>
 
-    <div class="facts">
-      <div><b>Integration hubs</b><span>One terminal for every system</span></div>
-      <div><b>Data pipelines</b><span>Routed, validated, replayable</span></div>
-      <div><b>Workflows</b><span>Automated on a fixed schedule</span></div>
-      <div><b>Operations</b><span>Monitored after go-live</span></div>
+    <div class="points">
+      <div><i></i>Connect all your tools</div>
+      <div><i></i>Stop copying data by hand</div>
+      <div><i></i>See everything in one place</div>
+      <div><i></i>Support after launch</div>
     </div>
   </div>
 </header>
@@ -206,8 +197,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="no">01</span>What we build</h2>
-      <p>Infrastructure software that sits between your tools and keeps the business moving. Designed, built and operated by one engineering team.</p>
+      <h2><span class="no">01</span>What we do</h2>
+      <p>We build the software that sits between your business tools and keeps them working together, then we look after it.</p>
     </div>
     <div class="svc" id="svc"></div>
   </div>
@@ -216,15 +207,15 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band" id="routes" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="no">02</span>One central station for your data</h2>
-      <p>Instead of point-to-point connections between every pair of tools, each system connects once to the hub. The hub validates, transforms and routes every message to its destination.</p>
+      <h2><span class="no">02</span>One central station for your information</h2>
+      <p>Think of a train station. Instead of building a separate track between every pair of tools, each tool connects once to the hub, and the hub sends information where it needs to go.</p>
     </div>
     <div class="map">
-      <div class="fig"><svg id="mapsvg" role="img" aria-label="Route map: source systems on the left connect through the Hbf hub to destination systems on the right"></svg></div>
-      <div class="legend">
-        <div><b><i style="background:var(--red)"></i>Inbound lines</b><p>Orders, customers and payments enter from source systems through adapters with schema checks.</p></div>
-        <div><b><i style="background:var(--blue)"></i>Outbound lines</b><p>The hub delivers to each destination with retries, ordering and a full audit trail.</p></div>
-        <div><b><i style="background:var(--ink)"></i>Hbf hub</b><p>Routing rules, transformations, queueing and monitoring in one place you can inspect.</p></div>
+      <div class="fig"><svg id="mapsvg" role="img" aria-label="Map: your tools on the left send information to the Hbf hub in the middle, which delivers it to the tools on the right"></svg></div>
+      <div class="steps">
+        <div><span class="pin" style="border-color:var(--red)"></span><div><b>1. Information comes in</b><p>A new order, customer or payment appears in one of your tools.</p></div></div>
+        <div><span class="pin" style="border-color:var(--ink)"></span><div><b>2. The hub checks it</b><p>Hbf makes sure it's complete and correct, and puts it in the right format.</p></div></div>
+        <div><span class="pin" style="border-color:var(--blue)"></span><div><b>3. It's delivered</b><p>The information arrives in every tool that needs it, automatically. Nobody types it twice.</p></div></div>
       </div>
     </div>
   </div>
@@ -233,15 +224,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band dark" id="process">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="no">03</span>Project timetable</h2>
-      <p>A fixed schedule with a working release every two weeks. Each stage states what you receive and when.</p>
+      <h2><span class="no">03</span>How a project runs</h2>
+      <p>From the first call to launch, and after. Every project is different, so how long each stop takes depends on its size.</p>
     </div>
-    <div style="overflow-x:auto">
-      <table class="plan">
-        <thead><tr><th>Week</th><th>Stage</th><th>What happens</th><th style="text-align:right">Arrival</th></tr></thead>
-        <tbody id="plan"></tbody>
-      </table>
-    </div>
+    <table class="plan">
+      <thead><tr><th>When</th><th>What happens</th></tr></thead>
+      <tbody id="plan"></tbody>
+    </table>
   </div>
 </section>
 
@@ -281,13 +270,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
       </div>
       <div class="row2">
         <label for="f-company">Company<input id="f-company" autocomplete="organization"></label>
-        <label for="f-type">Project type
-          <select id="f-type"><option>Integration hub</option><option>Data pipeline</option><option>Workflow automation</option><option>Monitoring and support</option><option>Not sure yet</option></select>
+        <label for="f-type">I need help with
+          <select id="f-type"><option>Connecting my tools</option><option>Moving data automatically</option><option>Automating busy work</option><option>Custom business software</option><option>Support for an existing system</option><option>Not sure yet</option></select>
         </label>
       </div>
-      <label for="f-msg">Which systems need to connect?<textarea id="f-msg" required></textarea></label>
+      <label for="f-msg">Which tools need to connect?<textarea id="f-msg" required></textarea></label>
       <div class="msg" id="f-out" role="status"></div>
-      <button class="btn" type="submit">Send enquiry</button>
+      <button class="btn" type="submit">Send message</button>
     </form>
   </div>
 </section>
@@ -296,10 +285,10 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
   <div class="wrap">
     <div class="brand">
       <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="var(--ink)"/><rect x="7" y="7" width="7" height="16" fill="var(--bg)"/><rect x="16" y="7" width="7" height="7" fill="var(--red)"/><rect x="16" y="16" width="7" height="7" fill="var(--bg)"/></svg><span>Hbf<span class="dot">.</span><span class="sfx">software</span></span></a>
-      <p style="color:var(--slate);margin-top:12px;max-width:26em">Integration hubs, data routing pipelines and operational backbone software.</p>
+      <p style="color:var(--slate);margin-top:12px;max-width:26em">Software that connects your business tools and keeps information moving.</p>
     </div>
     <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#process">Timetable</a></li><li><a href="#contact">Contact</a></li></ul></div>
-    <div><h4>Services</h4><ul><li><a href="#services">Integration hubs</a></li><li><a href="#services">Data pipelines</a></li><li><a href="#services">Workflow automation</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="#services">Connect your tools</a></li><li><a href="#services">Automate busy work</a></li><li><a href="#services">Support</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="mailto:hola@hbf.software">hola@hbf.software</a></li><li><span style="color:var(--slate)">+52 55 5555 0123</span></li></ul></div>
     <div class="fine"><span>© <span id="yr"></span> Hbf.software</span><span class="mono">Where critical systems converge.</span></div>
   </div>
@@ -308,90 +297,73 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <script>
 {
   const $ = id => document.getElementById(id);
-  const pad = n => String(n).padStart(2, '0');
 
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('trains').remove();
+
+  const icons = {
+    connect: '<path d="M2.5 7h6v10h-6zM15.5 7h6v10h-6z"/><path class="r" d="M8.5 12h7"/>',
+    move: '<path d="M3 8h15M14 4l4 4-4 4"/><path class="r" d="M21 16H6M10 12l-4 4 4 4"/>',
+    auto: '<circle cx="12" cy="12" r="9"/><path class="r" d="M12 7v5l3.5 2"/>',
+    share: '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path class="r" d="M8.3 10.8l7.4-4M8.3 13.2l7.4 4"/>',
+    app: '<path d="M3 4h18v16H3zM3 9h18"/><path class="r" d="M9 9v11"/>',
+    care: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="r" d="M8.5 12l2.5 2.5 4.5-5"/>'
+  };
   const services = [
-    ['IH-01', 'Integration hubs', 'A central terminal that connects ERP, CRM, e-commerce, banking and logistics through one managed layer instead of dozens of fragile links.', ['REST', 'SOAP', 'EDI', 'Webhooks']],
-    ['DP-02', 'Data routing pipelines', 'Streaming and batch pipelines that validate, transform and deliver records with retries, ordering and replay.', ['Kafka', 'Queues', 'ETL']],
-    ['WF-03', 'Workflow automation', 'Approvals, order flows and scheduled jobs that run on time and leave an audit trail for every step.', ['Schedulers', 'Rules', 'Audit']],
-    ['AP-04', 'API platforms', 'Documented, versioned APIs and gateways so partners and internal teams connect safely.', ['OpenAPI', 'OAuth 2.0', 'Rate limits']],
-    ['OB-05', 'Operational backbone', 'Internal systems for inventory, scheduling and reconciliation that the rest of the business depends on.', ['PostgreSQL', 'Services']],
-    ['MO-06', 'Monitoring and operations', 'Dashboards, alerts and on-call runbooks so failures are announced like delays, not discovered by customers.', ['Observability', 'SLA', 'Runbooks']]
+    ['connect', 'Connect your tools', 'Make your sales, inventory, accounting and payment systems talk to each other, so information is entered once and appears everywhere.'],
+    ['move', 'Move data automatically', 'Orders, customers and invoices travel between systems on their own, checked for mistakes along the way.'],
+    ['auto', 'Automate busy work', 'Approvals, reports and repetitive tasks run by themselves, on time, without someone doing them by hand.'],
+    ['share', 'Connect with partners', 'Give suppliers, customers and other apps a safe, simple way to plug into your systems.'],
+    ['app', 'Custom business software', 'Tools built around how your company works, for things like inventory, scheduling and keeping the books in order.'],
+    ['care', 'Monitoring and support', 'We keep an eye on everything after launch and fix problems quickly, ideally before your customers notice.']
   ];
-  $('svc').innerHTML = services.map(([c, t, d, tags]) =>
-    `<article><div class="code"><b>${c}</b><span>Line ${c.slice(-1)}</span></div><h3>${t}</h3><p>${d}</p><ul>${tags.map(x => `<li>${x}</li>`).join('')}</ul></article>`
+  $('svc').innerHTML = services.map(([k, t, d]) =>
+    `<article><div class="top"><h3>${t}</h3><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></span></div><p>${d}</p></article>`
   ).join('');
 
-  const routes = [
-    ['Shopify', 'SAP S/4HANA', 'orders.v3'], ['Salesforce', 'Data warehouse', 'accounts.sync'], ['Stripe', 'Ledger', 'payments.settle'],
-    ['WMS', 'Shopify', 'stock.levels'], ['SAP', 'Carrier API', 'shipments.create'], ['HubSpot', 'Salesforce', 'leads.merge'],
-    ['Bank feed', 'Reconciliation', 'tx.daily'], ['ERP', 'BI dashboards', 'kpi.hourly'], ['Zendesk', 'CRM', 'tickets.link']
-  ];
-  let next = 0, base = new Date();
-  base.setSeconds(0, 0);
-  const rows = [];
-  const add = () => {
-    const r = routes[next % routes.length];
-    const t = new Date(base.getTime() + (next - 1) * 2 * 60000);
-    rows.push({ time: pad(t.getHours()) + ':' + pad(t.getMinutes()), from: r[0], to: r[1], via: r[2], gl: (next * 3) % 12 + 1 });
-    next++;
-  };
-  for (let i = 0; i < 6; i++) add();
-  const status = i => i === 0 ? '<span class="dp">Departed</span>' : i === 1 ? '<span class="bd">Boarding</span>' : i === 2 ? '<span class="on">On time</span>' : '<span>Scheduled</span>';
-  const renderBoard = () => {
-    $('dep').innerHTML = rows.map((r, i) =>
-      `<tr><td class="tm">${r.time}</td><td class="rt">${r.from}<span>→</span>${r.to}</td><td class="via">${r.via}</td><td class="gl"><b>${r.gl}</b></td><td class="st">${status(i)}</td></tr>`
-    ).join('');
-  };
-  renderBoard();
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) setInterval(() => { rows.shift(); add(); renderBoard(); }, 6000);
-
-  const tick = () => {
-    const d = new Date();
-    $('clock').innerHTML = `${pad(d.getHours())}<i class="blink">:</i>${pad(d.getMinutes())}<i class="blink">:</i>${pad(d.getSeconds())}`;
-  };
-  tick();
-  setInterval(tick, 1000);
-
-  const src = ['ERP', 'CRM', 'Shop', 'Bank'], dst = ['WMS', 'BI', 'Ledger', 'Alerts'];
+  const src = [['Online store', 'Store'], ['Sales team', 'Sales'], ['Bank', 'Bank'], ['Suppliers', 'Supply']];
+  const dst = [['Inventory', 'Stock'], ['Accounting', 'Books'], ['Reports', 'Reports'], ['Alerts', 'Alerts']];
   const s = $('mapsvg');
   const draw = () => {
     const W = s.clientWidth, H = s.clientHeight;
     if (!W || !H) return;
-    const bw = W < 520 ? 56 : 84, bh = 32, m = 16;
-    const hw = W < 520 ? 70 : 140, hx = (W - hw) / 2, hy = H * .2, hh = H * .6;
-    const ys = src.map((_, i) => m + bh / 2 + i * (H - 2 * m - bh) / (src.length - 1));
+    const narrow = W < 560;
+    const bw = narrow ? 64 : 116, bh = 34, m = 16, top = 44;
+    const hw = narrow ? 56 : 120, hx = (W - hw) / 2, hy = top + (H - top) * .18, hh = (H - top) * .64;
+    const ys = src.map((_, i) => top + m + bh / 2 + i * (H - top - 2 * m - bh) / (src.length - 1));
     const gap = hh / (src.length + 1);
-    let out = '';
-    const line = (x1, y1, x2, y2, col, dir) => {
+    const line = (x1, y1, x2, y2, col) => {
       const d = Math.abs(y2 - y1), mid = (x1 + x2) / 2;
-      const a = mid - d / 2, b = mid + d / 2;
-      return `<path d="M${x1} ${y1}H${Math.max(x1, a)}L${Math.min(x2, b)} ${y2}H${x2}" fill="none" stroke="${col}" stroke-width="4" stroke-linejoin="round"/>`;
+      return `<path d="M${x1} ${y1}H${Math.max(x1, mid - d / 2)}L${Math.min(x2, mid + d / 2)} ${y2}H${x2}" fill="none" stroke="${col}" stroke-width="6" stroke-linejoin="round"/>`;
     };
-    src.forEach((n, i) => { out += line(m + bw, ys[i], hx, hy + gap * (i + 1), 'var(--red)'); });
-    dst.forEach((n, i) => { out += line(hx + hw, hy + gap * (i + 1), W - m - bw, ys[i], 'var(--blue)'); });
+    let out = '';
+    const head = (x, t, col, anchor) => `<text x="${x}" y="26" text-anchor="${anchor}" fill="${col}" font-weight="700">${t}</text>`;
+    out += head(m, narrow ? 'In' : 'Comes in', 'var(--red)', 'start');
+    out += head(W / 2, narrow ? 'Hub' : 'Checked', 'var(--ink)', 'middle');
+    out += head(W - m, narrow ? 'Out' : 'Delivered', 'var(--blue)', 'end');
+    src.forEach((_, i) => { out += line(m + bw, ys[i], hx, hy + gap * (i + 1), 'var(--red)'); });
+    dst.forEach((_, i) => { out += line(hx + hw, hy + gap * (i + 1), W - m - bw, ys[i], 'var(--blue)'); });
     out += `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="var(--ink)"/>`;
-    for (let i = 1; i <= src.length; i++) out += `<rect x="${hx + 8}" y="${hy + gap * i - 3}" width="${hw - 16}" height="6" fill="var(--bg)" opacity=".25"/>`;
-    out += `<text x="${hx + hw / 2}" y="${hy + 22}" text-anchor="middle" fill="var(--bg)" font-weight="700">Hbf</text>`;
-    out += `<text x="${hx + hw / 2}" y="${hy + hh - 12}" text-anchor="middle" fill="var(--red)">${W < 520 ? 'hub' : 'central hub'}</text>`;
+    for (let i = 1; i <= src.length; i++) {
+      out += `<circle cx="${hx}" cy="${hy + gap * i}" r="6" fill="var(--panel)" stroke="var(--red)" stroke-width="3"/>`;
+      out += `<circle cx="${hx + hw}" cy="${hy + gap * i}" r="6" fill="var(--panel)" stroke="var(--blue)" stroke-width="3"/>`;
+    }
+    out += `<text x="${W / 2}" y="${hy + hh / 2 + 7}" text-anchor="middle" fill="var(--bg)" font-family="Inter,sans-serif" font-weight="800" font-size="${narrow ? 18 : 26}">Hbf</text>`;
     const box = (x, y, n, col) => `<rect x="${x}" y="${y - bh / 2}" width="${bw}" height="${bh}" fill="var(--panel)" stroke="${col}" stroke-width="2"/><text x="${x + bw / 2}" y="${y + 5}" text-anchor="middle" fill="var(--ink)">${n}</text>`;
-    src.forEach((n, i) => { out += box(m, ys[i], n, 'var(--red)'); });
-    dst.forEach((n, i) => { out += box(W - m - bw, ys[i], n, 'var(--blue)'); });
+    src.forEach((n, i) => { out += box(m, ys[i], n[narrow ? 1 : 0], 'var(--red)'); });
+    dst.forEach((n, i) => { out += box(W - m - bw, ys[i], n[narrow ? 1 : 0], 'var(--blue)'); });
     s.innerHTML = out;
   };
   const ro = new ResizeObserver(draw);
   ro.observe(s);
 
   const plan = [
-    ['W01', 'Survey', 'Map every system, data flow and failure point. Agree on scope, routes and success criteria.', 'Route map'],
-    ['W02–03', 'Design', 'Message schemas, routing rules and error handling, reviewed with your engineers.', 'Architecture spec'],
-    ['W04–11', 'Build', 'Two-week sprints, each ending with working routes in a staging hub you can test.', 'Release every 2 weeks'],
-    ['W12', 'Cutover', 'Parallel run, data migration, go-live and handover of code, runbooks and documentation.', 'Live hub'],
-    ['W13+', 'Operate', 'Monitoring, alerts, updates and new routes on a monthly plan with agreed response times.', 'Support plan']
+    ['First call', 'Get to know you', 'We learn how your business works, which tools you use and where things get stuck.', 'A clear plan and price'],
+    ['Most of the project', 'Design and build', 'We map out how everything will connect and review it with you, then build it in short rounds. Every couple of weeks you can try what is new and tell us what to change.', 'A plan you can see and regular updates to test'],
+    ['Launch', 'Go live', 'We switch everything on, move your existing data over and show your team how it works.', 'A working system'],
+    ['After launch', 'Ongoing support', 'We keep watching, fix problems quickly and add improvements whenever you need them.', 'Peace of mind']
   ];
-  $('plan').innerHTML = plan.map(([w, n, d, s]) =>
-    `<tr><td class="t">${w}</td><td class="n">${n}</td><td class="d">${d}</td><td class="s"><span>${s}</span></td></tr>`
+  $('plan').innerHTML = plan.map(([w, n, d, g]) =>
+    `<tr><td class="t"><b>${w}</b><span></span></td><td><div class="n">${n}</div><p class="d">${d}</p><span class="g">You get: ${g}</span></td></tr>`
   ).join('');
 
   const vals = [
@@ -413,7 +385,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
     out.className = 'msg on';
     if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
       out.classList.add('err');
-      out.textContent = 'Please add your name, a valid work email and the systems involved.';
+      out.textContent = 'Please add your name, a valid work email and the tools you want to connect.';
       return;
     }
     out.textContent = 'Thanks, ' + name + '. This form is not connected to an inbox yet, so nothing was sent. Please email hola@hbf.software for now.';
