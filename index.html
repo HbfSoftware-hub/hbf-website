@@ -177,22 +177,27 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
           <path id="l1" d="M0 60H170L314 204H352" stroke="#D92B2B"/>
           <path id="l2" d="M0 220H352" stroke="#4D9BE6"/>
           <path id="l3" d="M0 380H170L314 236H352" stroke="#F8FAFC"/>
-          <path id="l4" d="M420 0V100L400 120V172" stroke="#94A3B8"/>
-          <path id="l5" d="M488 220H600" stroke="#D92B2B" stroke-width="22"/>
+          <path d="M488 220H600" stroke="#94A3B8" stroke-width="22"/>
         </g>
         <g fill="#111317" stroke="#F8FAFC" stroke-width="4">
           <circle cx="90" cy="60" r="10"/><circle cx="90" cy="220" r="10"/><circle cx="90" cy="380" r="10"/>
           <circle cx="240" cy="130" r="10"/><circle cx="240" cy="220" r="10"/><circle cx="240" cy="310" r="10"/>
-          <circle cx="420" cy="50" r="10"/><circle cx="550" cy="220" r="12"/>
+          <circle cx="550" cy="220" r="12"/>
+        </g>
+        <!-- train routes: all the same length (675.65) so every dot moves at the same speed; they pass under the station and leave on the out line -->
+        <g fill="none">
+          <path id="m1" d="M0 60H170L314 204H420V220H600"/>
+          <path id="m2" d="M-75.65 220H600"/>
+          <path id="m3" d="M0 380H170L314 236H420V220H600"/>
+        </g>
+        <g id="trains">
+          <circle r="7" fill="#111317" stroke="#F8FAFC" stroke-width="3"><animateMotion dur="6.75s" begin="0s" repeatCount="indefinite"><mpath href="#m1"/></animateMotion></circle>
+          <circle r="7" fill="#111317" stroke="#F8FAFC" stroke-width="3"><animateMotion dur="6.75s" begin="-2.25s" repeatCount="indefinite"><mpath href="#m2"/></animateMotion></circle>
+          <circle r="7" fill="#111317" stroke="#F8FAFC" stroke-width="3"><animateMotion dur="6.75s" begin="-4.5s" repeatCount="indefinite"><mpath href="#m3"/></animateMotion></circle>
         </g>
         <rect x="352" y="172" width="136" height="96" fill="#F8FAFC"/>
         <rect x="352" y="172" width="136" height="10" fill="#D92B2B"/>
         <text x="420" y="240" text-anchor="middle" font-family="Inter,Helvetica,sans-serif" font-weight="800" font-size="44" letter-spacing="-1" fill="#111317">Hbf<tspan fill="#D92B2B">.</tspan></text>
-        <g id="trains" fill="#F8FAFC">
-          <circle r="7" fill="#111317" stroke="#F8FAFC" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
-          <circle r="7" fill="#111317" stroke="#F8FAFC" stroke-width="3"><animateMotion dur="4s" begin="1.2s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
-          <circle r="7" fill="#111317" stroke="#D92B2B" stroke-width="3"><animateMotion dur="5s" begin="2.4s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
-        </g>
       </svg>
     </div>
 
