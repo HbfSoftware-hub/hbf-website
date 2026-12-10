@@ -33,6 +33,12 @@ p{margin:0}
 .band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 nav{--ink:#F8FAFC;--bg:#111317;--slate:#94A3B8;position:sticky;top:0;z-index:10;background:var(--gleis);color:var(--ink);border-bottom:1px solid #2B2F36}
 nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav ul{order:1}
+.lang{order:2;display:flex;border:1px solid #475569;flex:none}
+.lang button{min-width:44px;min-height:40px;padding:0 10px;background:transparent;color:#F8FAFC;border:0;font:700 14px "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+.lang button:hover:not([aria-pressed=true]){background:#2B2F36}
+.lang button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto;font-size:21px;font-weight:800;letter-spacing:-.02em}
 .logo svg{width:30px;height:30px;flex:none}
 .logo .dot{color:var(--red)}
@@ -129,35 +135,39 @@ footer ul a:hover{color:var(--red)}
 footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--slate);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}footer .brand{grid-column:1/-1}}
 @media(max-width:720px){.hero .wrap,.sec-head,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{max-width:520px}.plan thead{display:none}.plan tr{display:grid;grid-template-columns:minmax(0,1fr)}.plan td{border-bottom:0;padding:0}.plan tr{padding:20px 0;border-bottom:1px solid #2B2F36}.plan .t{width:auto;padding:0 0 8px}.plan .t span{display:none}}
-@media(max-width:600px){nav ul{width:100%;gap:18px;overflow-x:auto;flex-wrap:nowrap}nav ul a{flex:none}.svc{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav ul{order:3;width:100%;gap:18px;overflow-x:auto;flex-wrap:nowrap}.lang{order:1}nav ul a{flex:none}.svc{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Hbf.software, inicio">
+    <a class="logo" href="#top" aria-label="Hbf.software">
       <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="var(--ink)"/><rect x="7" y="7" width="7" height="16" fill="var(--bg)"/><rect x="16" y="7" width="7" height="7" fill="var(--red)"/><rect x="16" y="16" width="7" height="7" fill="var(--bg)"/></svg>
       <span>Hbf<span class="dot">.</span><span class="sfx">software</span></span>
     </a>
     <ul>
-      <li><a href="#services">Servicios</a></li>
-      <li><a href="#routes">Cómo funciona</a></li>
-      <li><a href="#process">Proceso</a></li>
-      <li><a href="#about">Nosotros</a></li>
-      <li><a href="#contact">Contacto</a></li>
+      <li><a href="#services" data-t="n1">Servicios</a></li>
+      <li><a href="#routes" data-t="n2">Cómo funciona</a></li>
+      <li><a href="#process" data-t="n3">Proceso</a></li>
+      <li><a href="#about" data-t="n4">Nosotros</a></li>
+      <li><a href="#contact" data-t="n5">Contacto</a></li>
     </ul>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" id="lang-es" data-lang="es" aria-pressed="true" lang="es" title="Español">ES</button>
+      <button type="button" id="lang-en" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+    </div>
   </div>
 </nav>
 
 <header class="band hero" id="top">
   <div class="wrap">
     <div>
-      <h1>Donde convergen los sistemas críticos<span class="dot">.</span></h1>
-      <p class="lede">Creamos software que conecta las herramientas de tu empresa, como ventas, inventario, contabilidad y pagos, para que la información fluya entre ellas por sí sola. La capturas una vez y aparece en todos los lugares donde se necesita.</p>
+      <h1><span data-t="h1">Donde convergen los sistemas críticos</span><span class="dot">.</span></h1>
+      <p class="lede" data-t="lede">Creamos software que conecta las herramientas de tu empresa, como ventas, inventario, contabilidad y pagos, para que la información fluya entre ellas por sí sola. La capturas una vez y aparece en todos los lugares donde se necesita.</p>
       <div class="acts">
-        <a class="btn" href="#contact">Hablemos</a>
-        <a class="btn ghost" href="#routes">Ver cómo funciona</a>
+        <a class="btn" href="#contact" data-t="b1">Hablemos</a>
+        <a class="btn ghost" href="#routes" data-t="b2">Ver cómo funciona</a>
       </div>
     </div>
 
@@ -187,10 +197,10 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
     </div>
 
     <div class="points">
-      <div><i></i>Conecta todas tus herramientas</div>
-      <div><i></i>Deja de copiar datos a mano</div>
-      <div><i></i>Toda tu información en un solo lugar</div>
-      <div><i></i>Soporte después del lanzamiento</div>
+      <div><i></i><span data-t="p1">Conecta todas tus herramientas</span></div>
+      <div><i></i><span data-t="p2">Deja de copiar datos a mano</span></div>
+      <div><i></i><span data-t="p3">Toda tu información en un solo lugar</span></div>
+      <div><i></i><span data-t="p4">Soporte después del lanzamiento</span></div>
     </div>
   </div>
 </header>
@@ -198,8 +208,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="no">01</span>Qué hacemos</h2>
-      <p>Creamos el software que conecta las herramientas de tu negocio y las mantiene trabajando juntas. Y después lo cuidamos.</p>
+      <h2><span class="no">01</span><span data-t="s1h">Qué hacemos</span></h2>
+      <p data-t="s1p">Creamos el software que conecta las herramientas de tu negocio y las mantiene trabajando juntas. Y después lo cuidamos.</p>
     </div>
     <div class="svc" id="svc"></div>
   </div>
@@ -208,15 +218,15 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band" id="routes" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="no">02</span>Una estación central para tu información</h2>
-      <p>Piensa en una estación de tren. En lugar de construir una vía entre cada par de herramientas, cada una se conecta una sola vez al centro, y el centro envía la información a donde tiene que llegar.</p>
+      <h2><span class="no">02</span><span data-t="s2h">Una estación central para tu información</span></h2>
+      <p data-t="s2p">Piensa en una estación de tren. En lugar de construir una vía entre cada par de herramientas, cada una se conecta una sola vez al centro, y el centro envía la información a donde tiene que llegar.</p>
     </div>
     <div class="map">
-      <div class="fig"><svg id="mapsvg" role="img" aria-label="Mapa: tus herramientas a la izquierda envían información al centro Hbf, que la entrega a las herramientas de la derecha"></svg></div>
+      <div class="fig"><svg id="mapsvg" role="img"></svg></div>
       <div class="steps">
-        <div><span class="pin" style="border-color:var(--red)"></span><div><b>1. Entra la información</b><p>Aparece un nuevo pedido, cliente o pago en una de tus herramientas.</p></div></div>
-        <div><span class="pin" style="border-color:var(--ink)"></span><div><b>2. El centro la revisa</b><p>Hbf verifica que esté completa y correcta, y la pone en el formato adecuado.</p></div></div>
-        <div><span class="pin" style="border-color:var(--blue)"></span><div><b>3. Se entrega</b><p>La información llega automáticamente a cada herramienta que la necesita. Nadie la captura dos veces.</p></div></div>
+        <div><span class="pin" style="border-color:var(--red)"></span><div><b data-t="st1b">1. Entra la información</b><p data-t="st1p">Aparece un nuevo pedido, cliente o pago en una de tus herramientas.</p></div></div>
+        <div><span class="pin" style="border-color:var(--ink)"></span><div><b data-t="st2b">2. El centro la revisa</b><p data-t="st2p">Hbf verifica que esté completa y correcta, y la pone en el formato adecuado.</p></div></div>
+        <div><span class="pin" style="border-color:var(--blue)"></span><div><b data-t="st3b">3. Se entrega</b><p data-t="st3p">La información llega automáticamente a cada herramienta que la necesita. Nadie la captura dos veces.</p></div></div>
       </div>
     </div>
   </div>
@@ -225,11 +235,11 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band dark" id="process">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="no">03</span>Cómo avanza un proyecto</h2>
-      <p>Desde la primera llamada hasta el lanzamiento, y después. Cada proyecto es distinto, así que la duración de cada parada depende de su tamaño.</p>
+      <h2><span class="no">03</span><span data-t="s3h">Cómo avanza un proyecto</span></h2>
+      <p data-t="s3p">Desde la primera llamada hasta el lanzamiento, y después. Cada proyecto es distinto, así que la duración de cada parada depende de su tamaño.</p>
     </div>
     <table class="plan">
-      <thead><tr><th>Cuándo</th><th>Qué pasa</th></tr></thead>
+      <thead><tr><th data-t="th1">Cuándo</th><th data-t="th2">Qué pasa</th></tr></thead>
       <tbody id="plan"></tbody>
     </table>
   </div>
@@ -238,13 +248,13 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band" id="about">
   <div class="wrap">
     <div class="sec-head">
-      <h2><span class="no">04</span>Nombrados por la estación central</h2>
-      <p>Hbf es la abreviatura alemana de Hauptbahnhof: la estación central, donde se encuentran todas las líneas.</p>
+      <h2><span class="no">04</span><span data-t="s4h">Nombrados por la estación central</span></h2>
+      <p data-t="s4p">Hbf es la abreviatura alemana de Hauptbahnhof: la estación central, donde se encuentran todas las líneas.</p>
     </div>
     <div class="about">
       <div class="txt">
-        <p>Una estación central funciona porque cada tren conoce su andén, cada salida está publicada y los retrasos se anuncian, no se esconden. Construimos software con el mismo principio.</p>
-        <p>La mayoría de las empresas trabaja con una docena de herramientas que nunca se diseñaron para hablar entre sí. Nosotros construimos el centro que las une: las rutas, las colas, las transformaciones y el monitoreo, todo documentado para que tu equipo pueda operarlo sin depender de nosotros.</p>
+        <p data-t="a1">Una estación central funciona porque cada tren conoce su andén, cada salida está publicada y los retrasos se anuncian, no se esconden. Construimos software con el mismo principio.</p>
+        <p data-t="a2">La mayoría de las empresas trabaja con una docena de herramientas que nunca se diseñaron para hablar entre sí. Nosotros construimos el centro que las une: las rutas, las colas, las transformaciones y el monitoreo, todo documentado para que tu equipo pueda operarlo sin depender de nosotros.</p>
         <div class="tech" id="tech"></div>
       </div>
       <div class="vals" id="vals"></div>
@@ -255,28 +265,28 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 <section class="band contact" id="contact">
   <div class="wrap">
     <div class="info">
-      <h2>Infraestructura precisa, construida a tiempo.</h2>
-      <p>Cuéntanos qué sistemas necesitas conectar y qué falla hoy. Te respondemos en un máximo de dos días hábiles con preguntas o una propuesta.</p>
+      <h2 data-t="ch">Infraestructura precisa, construida a tiempo.</h2>
+      <p data-t="cp">Cuéntanos qué sistemas necesitas conectar y qué falla hoy. Te respondemos en un máximo de dos días hábiles con preguntas o una propuesta.</p>
       <dl>
-        <dt>Correo</dt><dd><a href="mailto:hbf.software@gmail.com">hbf.software@gmail.com</a></dd>
-        <dt>Teléfono</dt><dd><a href="tel:+524425995394">+52 442 599 5394</a></dd>
-        <dt>Horario</dt><dd class="mono">Lun–Vie 09:00–17:00</dd>
+        <dt data-t="dt1">Correo</dt><dd><a href="mailto:hbf.software@gmail.com">hbf.software@gmail.com</a></dd>
+        <dt data-t="dt2">Teléfono</dt><dd><a href="tel:+524425995394">+52 442 599 5394</a></dd>
+        <dt data-t="dt3">Horario</dt><dd class="mono" data-t="hours">Lun–Vie 09:00–17:00</dd>
       </dl>
     </div>
     <form id="f" novalidate>
       <div class="row2">
-        <label for="f-name">Nombre<input id="f-name" autocomplete="name" required></label>
-        <label for="f-email">Correo<input id="f-email" type="email" autocomplete="email" required></label>
+        <label for="f-name"><span data-t="lname">Nombre</span><input id="f-name" autocomplete="name" required></label>
+        <label for="f-email"><span data-t="lemail">Correo</span><input id="f-email" type="email" autocomplete="email" required></label>
       </div>
       <div class="row2">
-        <label for="f-company">Empresa<input id="f-company" autocomplete="organization"></label>
-        <label for="f-type">Necesito ayuda con
-          <select id="f-type"><option>Conectar mis herramientas</option><option>Mover datos automáticamente</option><option>Automatizar tareas repetitivas</option><option>Software a la medida</option><option>Soporte para un sistema existente</option><option>Aún no estoy seguro</option></select>
+        <label for="f-company"><span data-t="lcomp">Empresa</span><input id="f-company" autocomplete="organization"></label>
+        <label for="f-type"><span data-t="ltype">Necesito ayuda con</span>
+          <select id="f-type"></select>
         </label>
       </div>
-      <label for="f-msg">¿Qué herramientas necesitas conectar?<textarea id="f-msg" required></textarea></label>
+      <label for="f-msg"><span data-t="lmsg">¿Qué herramientas necesitas conectar?</span><textarea id="f-msg" required></textarea></label>
       <div class="msg" id="f-out" role="status"></div>
-      <button class="btn" type="submit">Enviar mensaje</button>
+      <button class="btn" type="submit" data-t="send">Enviar mensaje</button>
     </form>
   </div>
 </section>
@@ -285,12 +295,12 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
   <div class="wrap">
     <div class="brand">
       <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="var(--ink)"/><rect x="7" y="7" width="7" height="16" fill="var(--bg)"/><rect x="16" y="7" width="7" height="7" fill="var(--red)"/><rect x="16" y="16" width="7" height="7" fill="var(--bg)"/></svg><span>Hbf<span class="dot">.</span><span class="sfx">software</span></span></a>
-      <p style="color:var(--slate);margin-top:12px;max-width:26em">Software que conecta las herramientas de tu negocio y mantiene la información en movimiento.</p>
+      <p style="color:var(--slate);margin-top:12px;max-width:26em" data-t="fdesc">Software que conecta las herramientas de tu negocio y mantiene la información en movimiento.</p>
     </div>
-    <div><h4>Empresa</h4><ul><li><a href="#about">Nosotros</a></li><li><a href="#process">Proceso</a></li><li><a href="#contact">Contacto</a></li></ul></div>
-    <div><h4>Servicios</h4><ul><li><a href="#services">Conecta tus herramientas</a></li><li><a href="#services">Automatiza tareas</a></li><li><a href="#services">Soporte</a></li></ul></div>
-    <div><h4>Contacto</h4><ul><li><a href="mailto:hbf.software@gmail.com">hbf.software@gmail.com</a></li><li><a href="tel:+524425995394">+52 442 599 5394</a></li><li><span style="color:var(--slate)">Lun–Vie 09:00–17:00</span></li></ul></div>
-    <div class="fine"><span>© <span id="yr"></span> Hbf.software</span><span class="mono">Donde convergen los sistemas críticos.</span></div>
+    <div><h4 data-t="fh1">Empresa</h4><ul><li><a href="#about" data-t="n4">Nosotros</a></li><li><a href="#process" data-t="n3">Proceso</a></li><li><a href="#contact" data-t="n5">Contacto</a></li></ul></div>
+    <div><h4 data-t="fh2">Servicios</h4><ul><li><a href="#services" data-t="fs1">Conecta tus herramientas</a></li><li><a href="#services" data-t="fs2">Automatiza tareas</a></li><li><a href="#services" data-t="fs3">Soporte</a></li></ul></div>
+    <div><h4 data-t="n5">Contacto</h4><ul><li><a href="mailto:hbf.software@gmail.com">hbf.software@gmail.com</a></li><li><a href="tel:+524425995394">+52 442 599 5394</a></li><li><span style="color:var(--slate)" data-t="hours">Lun–Vie 09:00–17:00</span></li></ul></div>
+    <div class="fine"><span>© <span id="yr"></span> Hbf.software</span><span class="mono" data-t="ftag">Donde convergen los sistemas críticos.</span></div>
   </div>
 </footer>
 
@@ -298,8 +308,44 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
 {
   const $ = id => document.getElementById(id);
   const EMAIL = 'hbf.software@gmail.com';
+  let L = 0;
+  const tr = x => Array.isArray(x) ? x[L] : x;
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('trains').remove();
+  const T = {
+    n1: ['Servicios', 'Services'], n2: ['Cómo funciona', 'How it works'], n3: ['Proceso', 'Process'], n4: ['Nosotros', 'About'], n5: ['Contacto', 'Contact'],
+    h1: ['Donde convergen los sistemas críticos', 'Where critical systems converge'],
+    lede: ['Creamos software que conecta las herramientas de tu empresa, como ventas, inventario, contabilidad y pagos, para que la información fluya entre ellas por sí sola. La capturas una vez y aparece en todos los lugares donde se necesita.',
+      'We build software that connects your business tools, like sales, inventory, accounting and payments, so information moves between them on its own. Enter it once, and it shows up everywhere it\'s needed.'],
+    b1: ['Hablemos', 'Talk to us'], b2: ['Ver cómo funciona', 'See how it works'],
+    p1: ['Conecta todas tus herramientas', 'Connect all your tools'], p2: ['Deja de copiar datos a mano', 'Stop copying data by hand'],
+    p3: ['Toda tu información en un solo lugar', 'See everything in one place'], p4: ['Soporte después del lanzamiento', 'Support after launch'],
+    s1h: ['Qué hacemos', 'What we do'],
+    s1p: ['Creamos el software que conecta las herramientas de tu negocio y las mantiene trabajando juntas. Y después lo cuidamos.', 'We build the software that sits between your business tools and keeps them working together, then we look after it.'],
+    s2h: ['Una estación central para tu información', 'One central station for your information'],
+    s2p: ['Piensa en una estación de tren. En lugar de construir una vía entre cada par de herramientas, cada una se conecta una sola vez al centro, y el centro envía la información a donde tiene que llegar.',
+      'Think of a train station. Instead of building a separate track between every pair of tools, each tool connects once to the hub, and the hub sends information where it needs to go.'],
+    st1b: ['1. Entra la información', '1. Information comes in'], st1p: ['Aparece un nuevo pedido, cliente o pago en una de tus herramientas.', 'A new order, customer or payment appears in one of your tools.'],
+    st2b: ['2. El centro la revisa', '2. The hub checks it'], st2p: ['Hbf verifica que esté completa y correcta, y la pone en el formato adecuado.', 'Hbf makes sure it\'s complete and correct, and puts it in the right format.'],
+    st3b: ['3. Se entrega', '3. It\'s delivered'], st3p: ['La información llega automáticamente a cada herramienta que la necesita. Nadie la captura dos veces.', 'The information arrives in every tool that needs it, automatically. Nobody types it twice.'],
+    s3h: ['Cómo avanza un proyecto', 'How a project runs'],
+    s3p: ['Desde la primera llamada hasta el lanzamiento, y después. Cada proyecto es distinto, así que la duración de cada parada depende de su tamaño.', 'From the first call to launch, and after. Every project is different, so how long each stop takes depends on its size.'],
+    th1: ['Cuándo', 'When'], th2: ['Qué pasa', 'What happens'],
+    s4h: ['Nombrados por la estación central', 'Named after the central station'],
+    s4p: ['Hbf es la abreviatura alemana de Hauptbahnhof: la estación central, donde se encuentran todas las líneas.', 'Hbf is the German abbreviation for Hauptbahnhof: the station where every line meets.'],
+    a1: ['Una estación central funciona porque cada tren conoce su andén, cada salida está publicada y los retrasos se anuncian, no se esconden. Construimos software con el mismo principio.',
+      'A Hauptbahnhof works because every train knows its platform, every departure is posted and delays are announced, not hidden. We build software on the same principle.'],
+    a2: ['La mayoría de las empresas trabaja con una docena de herramientas que nunca se diseñaron para hablar entre sí. Nosotros construimos el centro que las une: las rutas, las colas, las transformaciones y el monitoreo, todo documentado para que tu equipo pueda operarlo sin depender de nosotros.',
+      'Most companies run on a dozen tools that were never designed to talk to each other. We build the hub in the middle: the routing, the queues, the transformations and the monitoring, documented so your team can operate it without us.'],
+    ch: ['Infraestructura precisa, construida a tiempo.', 'Precision infrastructure, built on schedule.'],
+    cp: ['Cuéntanos qué sistemas necesitas conectar y qué falla hoy. Te respondemos en un máximo de dos días hábiles con preguntas o una propuesta.', 'Tell us which systems need to connect and what breaks today. We reply within two business days with questions or a proposal.'],
+    dt1: ['Correo', 'Email'], dt2: ['Teléfono', 'Phone'], dt3: ['Horario', 'Hours'], hours: ['Lun–Vie 09:00–17:00', 'Mon–Fri 09:00–17:00'],
+    lname: ['Nombre', 'Name'], lemail: ['Correo', 'Email'], lcomp: ['Empresa', 'Company'], ltype: ['Necesito ayuda con', 'I need help with'],
+    lmsg: ['¿Qué herramientas necesitas conectar?', 'Which tools need to connect?'], send: ['Enviar mensaje', 'Send message'],
+    fdesc: ['Software que conecta las herramientas de tu negocio y mantiene la información en movimiento.', 'Software that connects your business tools and keeps information moving.'],
+    fh1: ['Empresa', 'Company'], fh2: ['Servicios', 'Services'],
+    fs1: ['Conecta tus herramientas', 'Connect your tools'], fs2: ['Automatiza tareas', 'Automate busy work'], fs3: ['Soporte', 'Support'],
+    ftag: ['Donde convergen los sistemas críticos.', 'Where critical systems converge.']
+  };
 
   const icons = {
     connect: '<path d="M2.5 7h6v10h-6zM15.5 7h6v10h-6z"/><path class="r" d="M8.5 12h7"/>',
@@ -310,19 +356,43 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
     care: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="r" d="M8.5 12l2.5 2.5 4.5-5"/>'
   };
   const services = [
-    ['connect', 'Conecta tus herramientas', 'Haz que tus sistemas de ventas, inventario, contabilidad y pagos se comuniquen entre sí: capturas la información una vez y aparece en todas partes.'],
-    ['move', 'Mueve datos automáticamente', 'Pedidos, clientes y facturas viajan entre sistemas por sí solos, revisados en el camino para evitar errores.'],
-    ['auto', 'Automatiza tareas repetitivas', 'Aprobaciones, reportes y tareas rutinarias se hacen solas y a tiempo, sin que nadie tenga que hacerlas a mano.'],
-    ['share', 'Conéctate con tus socios', 'Da a proveedores, clientes y otras aplicaciones una forma segura y sencilla de conectarse a tus sistemas.'],
-    ['app', 'Software a la medida', 'Herramientas hechas a la forma de trabajar de tu empresa, para inventario, agendas o mantener las cuentas en orden.'],
-    ['care', 'Monitoreo y soporte', 'Vigilamos todo después del lanzamiento y resolvemos problemas rápido, idealmente antes de que tus clientes lo noten.']
+    ['connect', ['Conecta tus herramientas', 'Connect your tools'], ['Haz que tus sistemas de ventas, inventario, contabilidad y pagos se comuniquen entre sí: capturas la información una vez y aparece en todas partes.', 'Make your sales, inventory, accounting and payment systems talk to each other, so information is entered once and appears everywhere.']],
+    ['move', ['Mueve datos automáticamente', 'Move data automatically'], ['Pedidos, clientes y facturas viajan entre sistemas por sí solos, revisados en el camino para evitar errores.', 'Orders, customers and invoices travel between systems on their own, checked for mistakes along the way.']],
+    ['auto', ['Automatiza tareas repetitivas', 'Automate busy work'], ['Aprobaciones, reportes y tareas rutinarias se hacen solas y a tiempo, sin que nadie tenga que hacerlas a mano.', 'Approvals, reports and repetitive tasks run by themselves, on time, without someone doing them by hand.']],
+    ['share', ['Conéctate con tus socios', 'Connect with partners'], ['Da a proveedores, clientes y otras aplicaciones una forma segura y sencilla de conectarse a tus sistemas.', 'Give suppliers, customers and other apps a safe, simple way to plug into your systems.']],
+    ['app', ['Software a la medida', 'Custom business software'], ['Herramientas hechas a la forma de trabajar de tu empresa, para inventario, agendas o mantener las cuentas en orden.', 'Tools built around how your company works, for things like inventory, scheduling and keeping the books in order.']],
+    ['care', ['Monitoreo y soporte', 'Monitoring and support'], ['Vigilamos todo después del lanzamiento y resolvemos problemas rápido, idealmente antes de que tus clientes lo noten.', 'We keep an eye on everything after launch and fix problems quickly, ideally before your customers notice.']]
   ];
-  $('svc').innerHTML = services.map(([k, t, d]) =>
-    `<article><div class="top"><h3>${t}</h3><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></span></div><p>${d}</p></article>`
-  ).join('');
 
-  const src = [['Tienda en línea', 'Tienda'], ['Ventas', 'Ventas'], ['Banco', 'Banco'], ['Proveedores', 'Prov.']];
-  const dst = [['Inventario', 'Inv.'], ['Contabilidad', 'Conta.'], ['Reportes', 'Report.'], ['Alertas', 'Alertas']];
+  const plan = [
+    [['Primera llamada', 'First call'], ['Conocerte', 'Get to know you'], ['Entendemos cómo funciona tu negocio, qué herramientas usas y dónde se atoran las cosas.', 'We learn how your business works, which tools you use and where things get stuck.'], ['Un plan claro y un precio', 'A clear plan and price']],
+    [['La mayor parte del proyecto', 'Most of the project'], ['Diseño y desarrollo', 'Design and build'], ['Trazamos cómo se conectará todo y lo revisamos contigo; después lo construimos en etapas cortas. Cada par de semanas puedes probar lo nuevo y decirnos qué cambiar.', 'We map out how everything will connect and review it with you, then build it in short rounds. Every couple of weeks you can try what is new and tell us what to change.'], ['Un plan que puedes ver y avances frecuentes para probar', 'A plan you can see and regular updates to test']],
+    [['Lanzamiento', 'Launch'], ['Puesta en marcha', 'Go live'], ['Encendemos todo, pasamos tus datos actuales al nuevo sistema y le enseñamos a tu equipo cómo funciona.', 'We switch everything on, move your existing data over and show your team how it works.'], ['Un sistema funcionando', 'A working system']],
+    [['Después del lanzamiento', 'After launch'], ['Soporte continuo', 'Ongoing support'], ['Seguimos vigilando, resolvemos problemas rápido y agregamos mejoras cuando las necesites.', 'We keep watching, fix problems quickly and add improvements whenever you need them.'], ['Tranquilidad', 'Peace of mind']]
+  ];
+
+  const vals = [
+    ['01', ['Puntuales', 'Punctual'], ['Publicamos fechas y las cumplimos. Si algo se retrasa, eres el primero en saberlo, con la nueva fecha.', 'Dates are published and kept. When something slips, you hear it first, with the new date.']],
+    ['02', ['Ingeniería al frente', 'Engineering-led'], ['Los mismos ingenieros definen, construyen y operan el sistema. Sin traspasos entre ventas y desarrollo.', 'Engineers scope, build and operate the system. No hand-offs between sales and delivery.']],
+    ['03', ['Transparentes', 'Transparent'], ['Cada ruta, reintento y falla queda registrado y visible. El código y la documentación son tuyos.', 'Every route, retry and failure is logged and visible. Code and documentation are yours.']]
+  ];
+
+  const options = [['Conectar mis herramientas', 'Connecting my tools'], ['Mover datos automáticamente', 'Moving data automatically'], ['Automatizar tareas repetitivas', 'Automating busy work'], ['Software a la medida', 'Custom business software'], ['Soporte para un sistema existente', 'Support for an existing system'], ['Aún no estoy seguro', 'Not sure yet']];
+
+  const src = [[['Tienda en línea', 'Online store'], ['Tienda', 'Store']], [['Ventas', 'Sales team'], ['Ventas', 'Sales']], [['Banco', 'Bank'], ['Banco', 'Bank']], [['Proveedores', 'Suppliers'], ['Prov.', 'Supply']]];
+  const dst = [[['Inventario', 'Inventory'], ['Inv.', 'Stock']], [['Contabilidad', 'Accounting'], ['Conta.', 'Books']], [['Reportes', 'Reports'], ['Report.', 'Reports']], [['Alertas', 'Alerts'], ['Alertas', 'Alerts']]];
+  const heads = { inn: ['Entra', 'In'], hub: ['Se revisa', 'Checked'], out: ['Se entrega', 'Delivered'], outS: ['Sale', 'Out'] };
+  const mapAria = ['Mapa: tus herramientas a la izquierda envían información al centro Hbf, que la entrega a las herramientas de la derecha', 'Map: your tools on the left send information to the Hbf hub in the middle, which delivers it to the tools on the right'];
+
+  const msgs = {
+    err: ['Por favor escribe tu nombre, un correo válido y las herramientas que quieres conectar.', 'Please add your name, a valid email and the tools you want to connect.'],
+    ok: ['Se abrirá tu programa de correo con el mensaje listo; solo presiona enviar. Si no se abre, escríbenos a ', 'Your email app will open with the message ready; just press send. If it does not open, write to us at '],
+    subj: ['Proyecto: ', 'Project: '],
+    body: [['Nombre', 'Correo', 'Empresa', 'Necesito ayuda con'], ['Name', 'Email', 'Company', 'I need help with']]
+  };
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('trains').remove();
+
   const s = $('mapsvg');
   const draw = () => {
     const W = s.clientWidth, H = s.clientHeight;
@@ -338,9 +408,9 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
     };
     let out = '';
     const head = (x, t, col, anchor) => `<text x="${x}" y="26" text-anchor="${anchor}" fill="${col}" font-weight="700">${t}</text>`;
-    out += head(m, 'Entra', 'var(--red)', 'start');
-    out += head(W / 2, narrow ? 'Hbf' : 'Se revisa', 'var(--ink)', 'middle');
-    out += head(W - m, narrow ? 'Sale' : 'Se entrega', 'var(--blue)', 'end');
+    out += head(m, tr(heads.inn), 'var(--red)', 'start');
+    out += head(W / 2, narrow ? 'Hbf' : tr(heads.hub), 'var(--ink)', 'middle');
+    out += head(W - m, tr(narrow ? heads.outS : heads.out), 'var(--blue)', 'end');
     src.forEach((_, i) => { out += line(m + bw, ys[i], hx, hy + gap * (i + 1), 'var(--red)'); });
     dst.forEach((_, i) => { out += line(hx + hw, hy + gap * (i + 1), W - m - bw, ys[i], 'var(--blue)'); });
     out += `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="var(--ink)"/>`;
@@ -349,49 +419,66 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
       out += `<circle cx="${hx + hw}" cy="${hy + gap * i}" r="6" fill="var(--panel)" stroke="var(--blue)" stroke-width="3"/>`;
     }
     out += `<text x="${W / 2}" y="${hy + hh / 2 + 7}" text-anchor="middle" fill="var(--bg)" font-family="Inter,sans-serif" font-weight="800" font-size="${narrow ? 18 : 26}">Hbf</text>`;
-    const box = (x, y, n, col) => `<rect x="${x}" y="${y - bh / 2}" width="${bw}" height="${bh}" fill="var(--panel)" stroke="${col}" stroke-width="2"/><text x="${x + bw / 2}" y="${y + 5}" text-anchor="middle" fill="var(--ink)">${n}</text>`;
-    src.forEach((n, i) => { out += box(m, ys[i], n[narrow ? 1 : 0], 'var(--red)'); });
-    dst.forEach((n, i) => { out += box(W - m - bw, ys[i], n[narrow ? 1 : 0], 'var(--blue)'); });
+    const box = (x, y, n, col) => `<rect x="${x}" y="${y - bh / 2}" width="${bw}" height="${bh}" fill="var(--panel)" stroke="${col}" stroke-width="2"/><text x="${x + bw / 2}" y="${y + 5}" text-anchor="middle" fill="var(--ink)">${tr(n[narrow ? 1 : 0])}</text>`;
+    src.forEach((n, i) => { out += box(m, ys[i], n, 'var(--red)'); });
+    dst.forEach((n, i) => { out += box(W - m - bw, ys[i], n, 'var(--blue)'); });
     s.innerHTML = out;
+    s.setAttribute('aria-label', tr(mapAria));
   };
+
+  const render = () => {
+    document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (v) el.textContent = tr(v); });
+    $('svc').innerHTML = services.map(([k, t, d]) =>
+      `<article><div class="top"><h3>${tr(t)}</h3><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></span></div><p>${tr(d)}</p></article>`
+    ).join('');
+    $('plan').innerHTML = plan.map(([w, n, d, g]) =>
+      `<tr><td class="t"><b>${tr(w)}</b><span></span></td><td><div class="n">${tr(n)}</div><p class="d">${tr(d)}</p><span class="g">${L ? 'You get' : 'Recibes'}: ${tr(g)}</span></td></tr>`
+    ).join('');
+    $('vals').innerHTML = vals.map(([i, b, p]) => `<div><i>${i}</i><div><b>${tr(b)}</b><p>${tr(p)}</p></div></div>`).join('');
+    const sel = $('f-type'), pick = sel.selectedIndex;
+    sel.innerHTML = options.map(o => `<option>${tr(o)}</option>`).join('');
+    if (pick > 0) sel.selectedIndex = pick;
+    const out = $('f-out');
+    if (out.classList.contains('on')) out.className = 'msg';
+    draw();
+  };
+
+  const setLang = (code, save) => {
+    L = code === 'en' ? 1 : 0;
+    document.documentElement.lang = code;
+    $('lang-es').setAttribute('aria-pressed', String(!L));
+    $('lang-en').setAttribute('aria-pressed', String(!!L));
+    if (save) { try { localStorage.setItem('hbf-lang', code); } catch (e) {} }
+    render();
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+
+  let saved = null;
+  try { saved = localStorage.getItem('hbf-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'es', false);
+
   const ro = new ResizeObserver(draw);
   ro.observe(s);
 
-  const plan = [
-    ['Primera llamada', 'Conocerte', 'Entendemos cómo funciona tu negocio, qué herramientas usas y dónde se atoran las cosas.', 'Un plan claro y un precio'],
-    ['La mayor parte del proyecto', 'Diseño y desarrollo', 'Trazamos cómo se conectará todo y lo revisamos contigo; después lo construimos en etapas cortas. Cada par de semanas puedes probar lo nuevo y decirnos qué cambiar.', 'Un plan que puedes ver y avances frecuentes para probar'],
-    ['Lanzamiento', 'Puesta en marcha', 'Encendemos todo, pasamos tus datos actuales al nuevo sistema y le enseñamos a tu equipo cómo funciona.', 'Un sistema funcionando'],
-    ['Después del lanzamiento', 'Soporte continuo', 'Seguimos vigilando, resolvemos problemas rápido y agregamos mejoras cuando las necesites.', 'Tranquilidad']
-  ];
-  $('plan').innerHTML = plan.map(([w, n, d, g]) =>
-    `<tr><td class="t"><b>${w}</b><span></span></td><td><div class="n">${n}</div><p class="d">${d}</p><span class="g">Recibes: ${g}</span></td></tr>`
-  ).join('');
-
-  const vals = [
-    ['01', 'Puntuales', 'Publicamos fechas y las cumplimos. Si algo se retrasa, eres el primero en saberlo, con la nueva fecha.'],
-    ['02', 'Ingeniería al frente', 'Los mismos ingenieros definen, construyen y operan el sistema. Sin traspasos entre ventas y desarrollo.'],
-    ['03', 'Transparentes', 'Cada ruta, reintento y falla queda registrado y visible. El código y la documentación son tuyos.']
-  ];
-  $('vals').innerHTML = vals.map(([i, b, p]) => `<div><i>${i}</i><div><b>${b}</b><p>${p}</p></div></div>`).join('');
-
   $('tech').innerHTML = ['TypeScript', 'Node.js', 'Python', 'Go', 'PostgreSQL', 'Kafka', 'RabbitMQ', 'AWS', 'Azure', 'Docker'].map(t => `<span>${t}</span>`).join('');
-
   $('yr').textContent = new Date().getFullYear();
 
-  const f = $('f'), out = $('f-out');
+  const f = $('f');
   f.addEventListener('submit', e => {
     e.preventDefault();
+    const out = $('f-out');
     const v = id => $(id).value.trim();
     const name = v('f-name'), email = v('f-email'), company = v('f-company'), type = v('f-type'), msg = v('f-msg');
     out.className = 'msg on';
     if (!name || !/^\S+@\S+\.\S+$/.test(email) || !msg) {
       out.classList.add('err');
-      out.textContent = 'Por favor escribe tu nombre, un correo válido y las herramientas que quieres conectar.';
+      out.textContent = tr(msgs.err);
       return;
     }
-    const subject = 'Proyecto: ' + type + ' – ' + (company || name);
-    const body = 'Nombre: ' + name + '\nCorreo: ' + email + '\nEmpresa: ' + (company || '-') + '\nNecesito ayuda con: ' + type + '\n\n' + msg;
-    out.textContent = 'Se abrirá tu programa de correo con el mensaje listo; solo presiona enviar. Si no se abre, escríbenos a ' + EMAIL + '.';
+    const lb = tr(msgs.body);
+    const subject = tr(msgs.subj) + type + ' – ' + (company || name);
+    const body = lb[0] + ': ' + name + '\n' + lb[1] + ': ' + email + '\n' + lb[2] + ': ' + (company || '-') + '\n' + lb[3] + ': ' + type + '\n\n' + msg;
+    out.textContent = tr(msgs.ok) + EMAIL + '.';
     location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   });
 }
