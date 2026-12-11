@@ -93,7 +93,7 @@ nav ul a:hover{color:var(--red)}
 
 /* featured project */
 .work{background:var(--soft)}
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.case{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,4vw,56px);align-items:center}
 .kick{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:700 13px "JetBrains Mono",monospace;color:var(--slate);margin-bottom:14px}
 .kick .no{color:var(--red)}
 .tag{display:inline-block;padding:3px 9px;background:var(--red);color:#fff}
@@ -106,9 +106,13 @@ nav ul a:hover{color:var(--red)}
 .feats li::before{content:"";width:10px;height:10px;border-radius:50%;border:3px solid var(--red);margin-top:6px}
 .feats div+div li::before{border-color:var(--blue)}
 .case .acts{margin-top:32px}
-.duo{display:flex;justify-content:center;gap:clamp(14px,2.5vw,28px)}
-.duo .phone{width:min(250px,40vw)}
-.duo .phone+.phone{margin-top:56px}
+.shots{position:relative;padding:0 0 56px clamp(70px,8vw,120px)}
+.browser{border:1px solid #2B2F36;border-radius:10px;overflow:hidden;background:#F5F1E6;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+.browser .bar{display:flex;gap:6px;align-items:center;height:28px;padding:0 12px;background:#2B2F36}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#475569}
+.browser .bar i:first-child{background:var(--red)}
+.browser img{display:block;width:100%;height:auto}
+.shots .phone{position:absolute;left:0;bottom:0;width:clamp(150px,32%,230px);border-width:7px;border-radius:32px}
 
 /* process */
 .dark{background:var(--gleis);color:#F8FAFC}
@@ -135,8 +139,6 @@ nav ul a:hover{color:var(--red)}
 .vals i{font:700 22px "JetBrains Mono",monospace;font-style:normal;color:var(--red);line-height:1.2}
 .vals b{display:block;font-size:18px;margin-bottom:4px}
 .vals p{color:var(--slate)}
-.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.tech span{font:14px "JetBrains Mono",monospace;padding:6px 12px;border:1px solid var(--line);background:var(--panel)}
 
 /* contact */
 .contact{background:var(--red);color:#fff}
@@ -163,10 +165,10 @@ footer ul a{text-decoration:none;color:var(--slate)}
 footer ul a:hover{color:var(--red)}
 footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;color:var(--slate);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
-@media(max-width:1000px){.case{grid-template-columns:minmax(0,1fr)}.duo{order:-1}}
+@media(max-width:1000px){.case{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.points{grid-template-columns:repeat(2,minmax(0,1fr))}footer .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}footer .brand{grid-column:1/-1}}
 @media(max-width:720px){.hero .wrap,.sec-head,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{max-width:520px}.plan thead{display:none}.plan tr{display:grid;grid-template-columns:minmax(0,1fr)}.plan td{border-bottom:0;padding:0}.plan tr{padding:20px 0;border-bottom:1px solid #2B2F36}.plan .t{width:auto;padding:0 0 8px}.plan .t span{display:none}}
-@media(max-width:600px){nav ul{order:3;width:100%;gap:18px;overflow-x:auto;flex-wrap:nowrap}.lang{order:1}nav ul a{flex:none}.svc,.feats{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:minmax(0,1fr)}.duo .phone+.phone{margin-top:40px}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.shots{padding:0}.shots .phone{position:relative;width:min(240px,70%);margin:-40px auto 0}nav ul{order:3;width:100%;gap:18px;overflow-x:auto;flex-wrap:nowrap}.lang{order:1}nav ul a{flex:none}.svc,.feats{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.points{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -264,9 +266,9 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
         </div>
         <div class="acts"><a class="btn" href="#contact" data-t="cbtn">Quiero algo así</a></div>
       </div>
-      <div class="duo">
-        <div class="phone"><img data-img="card" src="img/croc-card-es.webp" width="780" height="1560" loading="lazy" alt="Pantalla de la tarjeta de sellos de Croc Coffee"></div>
-        <div class="phone"><img data-img="menu" src="img/croc-menu-es.webp" width="780" height="1560" loading="lazy" alt="Pantalla del menú de Croc Coffee con cafés y precios"></div>
+      <div class="shots">
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img data-alt="admin" src="img/croc-admin.png" width="776" height="720" alt="Panel del personal de Croc Coffee con pedidos abiertos, ventas del día y escaneos"></div>
+        <div class="phone"><img data-img="home" src="img/croc-home-es.webp" width="780" height="1560" alt="Pantalla principal de la app de Croc Coffee con la tarjeta de sellos y el menú"></div>
       </div>
     </div>
   </div>
@@ -295,7 +297,6 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
       <div class="txt">
         <p data-t="a1">Una estación central funciona porque cada tren conoce su andén, cada salida está publicada y los retrasos se anuncian, no se esconden. Construimos software con el mismo principio.</p>
         <p data-t="a2">Tu app se convierte en la estación central de tu negocio: ahí se encuentran tu equipo, tus clientes y tus herramientas. Por eso la construimos para durar, bien documentada, y el código es tuyo para que nunca dependas de nosotros.</p>
-        <div class="tech" id="tech"></div>
       </div>
       <div class="vals" id="vals"></div>
     </div>
@@ -389,8 +390,8 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
   };
 
   const alts = {
-    card: ['Pantalla de la tarjeta de sellos de Croc Coffee', 'Croc Coffee stamp card screen'],
-    menu: ['Pantalla del menú de Croc Coffee con cafés y precios', 'Croc Coffee menu screen with coffees and prices']
+    home: ['Pantalla principal de la app de Croc Coffee con la tarjeta de sellos y el menú', 'Croc Coffee app main screen with the stamp card and the menu'],
+    admin: ['Panel del personal de Croc Coffee con pedidos abiertos, ventas del día y escaneos', 'Croc Coffee staff dashboard with open orders, today\'s sales and scans']
   };
 
   const icons = {
@@ -430,9 +431,10 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
     ['Entrada con correo o Google, en español o inglés.', 'Sign in with email or Google, in Spanish or English.']
   ];
   const featBiz = [
-    ['Panel de administración integrado para el dueño.', 'A built-in admin dashboard for the owner.'],
-    ['Trabaja con la misma información que ven los clientes, sin capturar nada dos veces.', 'It works from the same information customers see, so nothing is typed twice.'],
-    ['Hecho a la medida de cómo funciona la cafetería.', 'Built around how the coffee shop actually works.']
+    ['Resumen del día: pedidos abiertos, ventas y escaneos.', 'Daily overview: open orders, sales and scans.'],
+    ['Pedidos nuevos y su estado, al momento.', 'New orders and their status, as they happen.'],
+    ['Código QR en una tablet para dar sellos.', 'A QR code on a tablet to hand out stamps.'],
+    ['Edita el menú: agrega, oculta o borra productos.', 'Edit the menu: add, hide or delete items.']
   ];
 
   const plan = [
@@ -465,6 +467,7 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
     const code = L ? 'en' : 'es';
     document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (v) el.textContent = tr(v); });
     document.querySelectorAll('img[data-img]').forEach(img => { const k = img.dataset.img; img.src = `img/croc-${k}-${code}.webp`; img.alt = tr(alts[k]); });
+    document.querySelectorAll('img[data-alt]').forEach(img => { img.alt = tr(alts[img.dataset.alt]); });
     $('svc').innerHTML = services.map(([k, t, pb, fx]) =>
       `<article><div class="top"><h3>${tr(t)}</h3><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg></span></div>` +
       `<div class="pb"><span class="k">${tr(T.kpb)}</span><p>${tr(pb)}</p></div><div class="fx"><span class="k">${tr(T.kfx)}</span><p>${tr(fx)}</p></div></article>`
@@ -496,7 +499,6 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;
   try { saved = localStorage.getItem('hbf-lang'); } catch (e) {}
   setLang(saved === 'en' ? 'en' : 'es', false);
 
-  $('tech').innerHTML = ['React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'PostgreSQL', 'Vercel', 'AWS'].map(t => `<span>${t}</span>`).join('');
   $('yr').textContent = new Date().getFullYear();
 
   const f = $('f');
